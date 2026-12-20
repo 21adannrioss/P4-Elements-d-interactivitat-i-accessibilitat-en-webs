@@ -1,0 +1,12 @@
+<button
+  type="button"
+  class="targeta"
+  [class.activa]="activa()"
+  [attr.aria-pressed]="activa()"
+  (click)="seleccionar()"
+>
+  <!-- alt buit perquè el nom ja surt escrit al costat -->
+  <img [src]="imatge()" alt="" width="475" height="475" loading="lazy"/>
+  <span class="nom">{{ nom() }}</span>
+  <span class="tipus">{{ tipus() }}</span>
+</button>

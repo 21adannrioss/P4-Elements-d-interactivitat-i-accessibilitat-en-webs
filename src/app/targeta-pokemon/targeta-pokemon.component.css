@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+.targeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 1rem;
+  background: var(--color-targeta);
+  color: var(--color-text);
+  border: 2px solid var(--color-vora);
+  border-radius: 1rem;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.targeta:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+}
+
+/* targeta triada */
+.targeta.activa {
+  border-color: var(--color-accent);
+  background: var(--color-targeta-activa);
+}
+
+.targeta img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+}
+
+.nom {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.tipus {
+  font-size: 0.95rem;
+  color: var(--color-text-suau);
+}
