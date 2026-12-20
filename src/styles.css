@@ -1,0 +1,39 @@
+/* Estils globals */
+:root {
+  --color-fons: #14162b;
+  --color-targeta: #22254a;
+  --color-targeta-activa: #2f3465;
+  --color-vora: #4a4f8a;
+  --color-text: #f5f5f5;
+  --color-text-suau: #c9cbe8;
+  --color-accent: #ffd54a;
+  --color-vermell: #c62828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fons);
+  color: var(--color-text);
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+/* focus visible amb el teclat */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 3px;
+}
