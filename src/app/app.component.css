@@ -1,0 +1,236 @@
+/* enllaç de salt (només es veu amb el focus) */
+.salt {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-accent);
+  color: #14162b;
+  font-weight: bold;
+  border-radius: 0.5rem;
+}
+.salt:focus {
+  top: 1rem;
+}
+
+/* Capçalera */
+.capcalera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: var(--color-vermell);
+  color: #ffffff;
+}
+.capcalera h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+nav a {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* el botó hamburguesa s'amaga a l'escriptori */
+.boto-menu {
+  display: none;
+  padding: 0.25rem 0.75rem;
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 0.5rem;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+/* Contingut */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 2rem 2rem;
+}
+main:focus {
+  outline: none;
+}
+section {
+  margin-bottom: 2.5rem;
+}
+
+/* Cercador */
+.cercador label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.fila-cerca {
+  display: flex;
+  gap: 0.75rem;
+}
+input[type='search'] {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  background: #ffffff;
+  color: #14162b;
+  border: 2px solid var(--color-vora);
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+/* Botons */
+.boto {
+  padding: 0.6rem 1rem;
+  background: var(--color-accent);
+  color: #14162b;
+  border: 2px solid var(--color-accent);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.boto.secundari {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-text-suau);
+}
+.boto:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Galeria: 3 columnes */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 1rem;
+}
+
+/* Detall */
+.detall {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: var(--color-targeta);
+  border: 2px solid var(--color-vora);
+  border-radius: 1rem;
+}
+.detall img {
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+}
+.botons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Equip */
+.llista-equip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.llista-equip li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-targeta);
+  border: 2px solid var(--color-vora);
+  border-radius: 2rem;
+}
+.llista-equip img {
+  width: 48px;
+  height: 48px;
+}
+.boto-treure {
+  width: 2.25rem;
+  height: 2.25rem;
+  background: transparent;
+  color: var(--color-text);
+  border: 2px solid var(--color-text-suau);
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.peu {
+  padding: 1rem 2rem;
+  background: #0d0f20;
+  color: var(--color-text-suau);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Breakpoint 1: 2 columnes i el detall en vertical */
+@media (max-width: 900px) {
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .detall {
+    flex-direction: column;
+    text-align: center;
+  }
+  .botons {
+    justify-content: center;
+  }
+  main {
+    padding: 1rem 1.25rem 2rem;
+  }
+}
+
+/* Breakpoint 2: mòbil. 1 columna, textos més petits i menú hamburguesa */
+@media (max-width: 600px) {
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+  .capcalera {
+    padding: 0.75rem 1rem;
+  }
+  .capcalera h1 {
+    font-size: 1.4rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  .boto-menu {
+    display: block;
+  }
+  nav {
+    display: none;
+    width: 100%;
+  }
+  nav.obert {
+    display: block;
+  }
+  nav ul {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  nav a {
+    display: block;
+    padding: 0.5rem 0;
+  }
+
+  .fila-cerca {
+    flex-direction: column;
+  }
+  .botons .boto {
+    width: 100%;
+  }
+}
