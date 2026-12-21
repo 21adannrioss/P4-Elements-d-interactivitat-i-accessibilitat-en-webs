@@ -52,7 +52,7 @@
     <p role="status" class="resultats">Es mostren {{ pokemonsFiltrats().length }} de {{ pokemons.length }} Pokémon.</p>
 
     <div class="galeria">
-      @for (p of pokemonsFiltrats(); track p.id) {
+      @for (p of pokemonsFiltrats(); track p.id){
         <app-targeta-pokemon
           [nom]="p.nom"
           [tipus]="p.tipus"
@@ -60,7 +60,7 @@
           [activa]="triat()?.id === p.id"
           (seleccionat)="mostrarPokemon($event)"
         />
-      } @empty {
+      } @empty{
         <p>No s'ha trobat cap Pokémon amb aquest nom.</p>
       }
     </div>
@@ -84,7 +84,7 @@
           <!-- #so és la referència a l'àudio -->
           <audio #so [src]="p.so" preload="none"></audio>
           <div class="botons">
-            <button type="button" class="boto" (click)="so.play()">🔊 Escoltar el crit</button>
+            <button type="button" class="boto" (click)="so.play()">Escoltar el crit</button>
             <button type="button" class="boto secundari" (click)="so.pause(); so.currentTime = 0">
               Aturar
             </button>
