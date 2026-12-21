@@ -1,0 +1,139 @@
+<!-- enllaç per saltar el menú amb el teclat -->
+<a class="salt" href="#contingut">Anar al contingut principal</a>
+
+<header class="capcalera">
+  <h1>Pokédex</h1>
+
+  <button
+    type="button"
+    class="boto-menu"
+    aria-label="Obrir el menú"
+    aria-controls="menu-principal"
+    [attr.aria-expanded]="menuObert()"
+    (click)="canviarMenu()"
+  >☰</button>
+
+  <nav id="menu-principal" aria-label="Menú principal" [class.obert]="menuObert()">
+    <ul>
+      <li><a href="#galeria" (click)="tancarMenu()">Galeria</a></li>
+      <li><a href="#detall" (click)="tancarMenu()">Detall</a></li>
+      <li><a href="#equip" (click)="tancarMenu()">El meu equip</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contingut" tabindex="-1">
+  <!-- Cercador -->
+  <section aria-labelledby="titol-cerca" class="cercador">
+    <h2 id="titol-cerca">Cerca un Pokémon</h2>
+    <label for="cerca">Nom del Pokémon</label>
+    <div class="fila-cerca">
+      <!-- #cerca és la referència a l'input -->
+      <input
+        id="cerca"
+        #cerca
+        type="search"
+        placeholder="Exemple: Pika"
+        autocomplete="off"
+        (input)="filtre.set(cerca.value)"
+      />
+      <button
+        type="button"
+        class="boto secundari"
+        (click)="cerca.value = ''; filtre.set(''); cerca.focus()"
+      >Esborrar</button>
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section id="galeria" aria-labelledby="titol-galeria">
+    <h2 id="titol-galeria">Galeria</h2>
+    <!-- role="status" perquè el lector de pantalla avisi del nombre de resultats -->
+    <p role="status" class="resultats">Es mostren {{ pokemonsFiltrats().length }} de {{ pokemons.length }} Pokémon.</p>
+
+    <div class="galeria">
+      @for (p of pokemonsFiltrats(); track p.id) {
+        <app-targeta-pokemon
+          [nom]="p.nom"
+          [tipus]="p.tipus"
+          [imatge]="p.imatge"
+          [activa]="triat()?.id === p.id"
+          (seleccionat)="mostrarPokemon($event)"
+        />
+      } @empty {
+        <p>No s'ha trobat cap Pokémon amb aquest nom.</p>
+      }
+    </div>
+
+    <button type="button" class="boto secundari" (click)="cerca.focus()">Anar al cercador</button>
+  </section>
+
+  <!-- Detall -->
+  <section id="detall" aria-labelledby="titol-detall">
+    <h2 id="titol-detall">Detall</h2>
+
+    <!-- aria-live per anunciar el canvi quan es tria un Pokémon -->
+    <div class="detall" aria-live="polite">
+      @if (triat(); as p) {
+        <img [src]="p.imatge" [alt]="'Il·lustració oficial de ' + p.nom" width="475" height="475" />
+        <div class="detall-text">
+          <h3>#{{ p.id }} {{ p.nom }}</h3>
+          <p><strong>Tipus:</strong> {{ p.tipus }}</p>
+          <p>{{ p.descripcio }}</p>
+
+          <!-- #so és la referència a l'àudio -->
+          <audio #so [src]="p.so" preload="none"></audio>
+          <div class="botons">
+            <button type="button" class="boto" (click)="so.play()">🔊 Escoltar el crit</button>
+            <button type="button" class="boto secundari" (click)="so.pause(); so.currentTime = 0">
+              Aturar
+            </button>
+            <button
+              type="button"
+              class="boto"
+              [disabled]="estaAlEquip(p) || equipPle()"
+              (click)="afegirAlEquip(p)"
+            >
+              @if (estaAlEquip(p)) {
+                Ja és al teu equip
+              } @else if (equipPle()) {
+                Equip ple
+              } @else {
+                Afegir a l'equip
+              }
+            </button>
+          </div>
+        </div>
+      } @else {
+        <p>Tria un Pokémon de la galeria per veure'n el detall.</p>
+      }
+    </div>
+  </section>
+
+  <!-- Equip -->
+  <section id="equip" aria-labelledby="titol-equip">
+    <h2 id="titol-equip">El meu equip ({{ equip().length }}/{{ maxEquip }})</h2>
+    @if (equip().length === 0) {
+      <p>Encara no has afegit cap Pokémon a l'equip.</p>
+    } @else {
+      <ul class="llista-equip">
+        @for (p of equip(); track p.id) {
+          <li>
+            <img [src]="p.imatge" alt="" width="475" height="475" />
+            <span>{{ p.nom }}</span>
+            <button
+              type="button"
+              class="boto-treure"
+              [attr.aria-label]="'Treure ' + p.nom + ' de l\'equip'"
+              (click)="treureDelEquip(p)"
+            >X</button>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</main>
+
+<footer class="peu">
+  <p>© 2026 @21adannrioss. Tots els drets reservats.</p>
+</footer>
